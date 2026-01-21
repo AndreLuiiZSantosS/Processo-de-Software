@@ -1,0 +1,271 @@
+:root {
+    --bg-app: #121212;        
+    --bg-sidebar: #1e1e1e;      
+    --bg-card: #252525;         
+    --text-primary: #e0e0e0;    
+    --text-secondary: #a0a0a0;  
+    --accent: #00e676;          
+    --accent-dim: rgba(0, 230, 118, 0.1);
+    --border: #333;             
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    font-size: 15px;
+    scroll-behavior: smooth;
+}
+
+/* --- Layout Principal --- */
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar Fixa */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 2rem;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.sidebar nav ul { list-style: none; }
+.sidebar nav li { margin-bottom: 0.5rem; }
+.sidebar nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: block;
+    padding: 6px 0;
+    transition: 0.2s;
+}
+.sidebar nav a:hover { color: var(--accent); padding-left: 5px; }
+
+.meta-info { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.meta-info small { display: block; color: #555; font-family: var(--font-mono); font-size: 0.7rem; }
+
+/* Área de Conteúdo */
+.content {
+    margin-left: 260px;
+    padding: 4rem 5rem;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* --- Tipografia --- */
+h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+.lead { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 800px; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+h2 {
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+h3 { color: var(--accent); font-family: var(--font-mono); font-size: 1.1rem; margin: 1.5rem 0 1rem; }
+
+/* --- Diagrama Vertical (Estilo Fluxograma) --- */
+.flowchart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-card);
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 2rem 0;
+}
+
+/* Bolinha Preta (Início) */
+.node.start {
+    width: 24px;
+    height: 24px;
+    background-color: var(--text-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* Linhas conectores */
+.connector-line {
+    height: 30px;
+    width: 2px;
+    background-color: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 1.2rem;
+    overflow: visible; 
+}
+
+/* Caixas das Etapas (Retângulos Arredondados) */
+.flow-step {
+    background: var(--bg-app);
+    border: 1px solid var(--accent);
+    padding: 1rem 2rem;
+    border-radius: 20px; /* Bem arredondado igual na imagem */
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-primary);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+.flow-step:hover { transform: scale(1.02); background: #1f1f1f; }
+.step-title { font-size: 0.95rem; }
+
+/* Decisão (Losango) */
+.flow-decision {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.diamond {
+    width: 200px;
+    height: 110px;
+    background: #333;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    margin-bottom: 1rem;
+    transition: background 0.3s;
+}
+.diamond:hover { background: #444; }
+
+.diamond span {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: bold;
+    width: 70%;
+}
+
+/* Saídas Sim/Não */
+.decision-outcomes {
+    display: flex;
+    gap: 2rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.outcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px;
+    border: 1px dashed #444;
+    border-radius: 6px;
+}
+.outcome.yes { color: var(--accent); }
+.outcome.no { color: #ff5555; }
+.arrow-label {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    background: var(--bg-app);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* --- Conceitos (Pilares) --- */
+.grid-concepts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+.concept-box {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--accent);
+}
+.concept-title {
+    display: block;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- Artefatos --- */
+.artifact-list { display: grid; gap: 1rem; }
+.artifact-item {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+.artifact-item h4 { margin-bottom: 0.5rem; color: var(--text-primary); }
+.tag-commit {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #ccc;
+    border: 1px solid #444;
+}
+
+/* --- Tabelas e Listas --- */
+.specs-list { list-style: none; border-left: 2px solid #333; padding-left: 1rem; }
+.specs-list li { margin-bottom: 0.5rem; color: var(--text-secondary); }
+.specs-list strong { color: var(--text-primary); }
+
+.data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+.data-table th, .data-table td { border: 1px solid var(--border); padding: 1rem; text-align: left; }
+.data-table th { background: var(--bg-card); color: var(--accent); font-family: var(--font-mono); }
+.data-table strong { color: var(--text-primary); }
+
+/* --- Grid Práticas --- */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.card { background: var(--bg-card); padding: 1.5rem; border-radius: 6px; border: 1px solid transparent; transition: 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card h4 { color: var(--text-primary); margin-bottom: 0.5rem; }
+.card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+footer { margin-top: 5rem; text-align: center; color: #555; font-size: 0.8rem; border-top: 1px solid #222; padding-top: 2rem; }
+
+/* Responsividade Mobile */
+@media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; padding: 1rem; }
+    .content { margin-left: 0; padding: 2rem; }
+    .sidebar nav ul { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sidebar nav a { background: #222; padding: 5px 10px; border-radius: 4px; }
+}

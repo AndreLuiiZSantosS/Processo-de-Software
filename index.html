@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDS Corp | Especificação de Processo Scrum</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <span>DOCS</span>PDS_CORPORATIVO
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#intro">1. Fundamentos Scrum</a></li>
+                    <li><a href="#artefatos">2. Artefatos & Compromissos</a></li>
+                    <li><a href="#diagrama">3. Fluxo do Processo</a></li>
+                    <li><a href="#atividades">4. Detalhamento Atividades</a></li>
+                    <li><a href="#papeis">5. Papéis e Responsabilidades</a></li>
+                    <li><a href="#praticas">6. Práticas Ágeis</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            
+            <header>
+                <h1>Especificação de Processo: Scrum</h1>
+                <p class="lead">Modelo ágil e adaptativo baseado no empirismo para entrega contínua de valor em ambientes complexos de desenvolvimento de software.</p>
+            </header>
+
+            <hr>
+
+            <section id="intro">
+                <h2>1. Fundamentos do Framework</h2>
+                <p>O Scrum diferencia-se dos modelos tradicionais (Cascata) por ser iterativo e incremental. A tomada de decisão é baseada no que é observado (empirismo), e não apenas em previsões iniciais. O ciclo de desenvolvimento é dividido em <em>Sprints</em>, garantindo validação constante pelos stakeholders.</p>
+                
+                <h3>1.1. Pilares do Scrum</h3>
+                <div class="grid-concepts">
+                    <div class="concept-box">
+                        <span class="concept-title">01 // Transparência</span>
+                        <p>Aspectos significativos do processo devem estar visíveis. Todos devem compartilhar o mesmo entendimento do "Pronto".</p>
+                    </div>
+                    <div class="concept-box">
+                        <span class="concept-title">02 // Inspeção</span>
+                        <p>Os artefatos e o progresso em direção à meta devem ser inspecionados frequentemente para detectar variações indesejadas.</p>
+                    </div>
+                    <div class="concept-box">
+                        <span class="concept-title">03 // Adaptação</span>
+                        <p>Se a inspeção revelar problemas, o processo ou o produto deve ser ajustado o mais rápido possível.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="artefatos">
+                <h2>2. Artefatos e Compromissos</h2>
+                <p>Os artefatos representam trabalho ou valor e são projetados para maximizar a transparência das informações.</p>
+
+                <div class="artifact-list">
+                    <div class="artifact-item">
+                        <h4>Product Backlog</h4>
+                        <p>Lista emergente e ordenada do que é necessário para melhorar o produto. É a única fonte de requisitos.</p>
+                        <div class="tag-commit">Compromisso: Meta do Produto</div>
+                    </div>
+                    <div class="artifact-item">
+                        <h4>Sprint Backlog</h4>
+                        <p>Conjunto de itens selecionados para a Sprint, juntamente com o plano para entregar o incremento.</p>
+                        <div class="tag-commit">Compromisso: Meta da Sprint</div>
+                    </div>
+                    <div class="artifact-item">
+                        <h4>Incremento</h4>
+                        <p>A soma de todos os itens do Backlog completados durante a Sprint e o valor dos incrementos anteriores.</p>
+                        <div class="tag-commit">Compromisso: Definition of Done (DoD)</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="diagrama">
+                <h2>3. Fluxo de Atividades (Ciclo de Vida)</h2>
+                <p>O fluxo abaixo descreve a execução iterativa da Sprint, conforme modelado para o PDS Corporativo.</p>
+                
+                <div class="flowchart-container">
+                    
+                    <div class="node start"></div>
+                    <div class="connector-line"></div>
+
+                    <div class="flow-step">
+                        <span class="step-title">Planejamento da Sprint</span>
+                    </div>
+                    <div class="connector-line">⬇</div>
+
+                    <div class="flow-step">
+                        <span class="step-title">Execução (Daily Scrum)</span>
+                    </div>
+                    <div class="connector-line">⬇</div>
+
+                    <div class="flow-step">
+                        <span class="step-title">Revisão da Sprint</span>
+                    </div>
+                    <div class="connector-line">⬇</div>
+
+                    <div class="flow-step">
+                        <span class="step-title">Retrospectiva</span>
+                    </div>
+                    <div class="connector-line">⬇</div>
+
+                    <div class="flow-decision">
+                        <div class="diamond">
+                            <span>Existem mais itens no Backlog?</span>
+                        </div>
+                        <div class="decision-outcomes">
+                            <div class="outcome yes">
+                                <span class="arrow-label">Sim</span>
+                                <span>↺ Retorna ao Planejamento</span>
+                            </div>
+                            <div class="outcome no">
+                                <span class="arrow-label">Não</span>
+                                <span>◉ Fim do Ciclo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="atividades">
+                <h2>4. Detalhamento das Atividades</h2>
+                <article class="activity-block">
+                    <h3>4.1. Planejamento da Sprint (Sprint Planning)</h3>
+                    <ul class="specs-list">
+                        <li><strong>Entrada:</strong> Product Backlog priorizado pelo PO.</li>
+                        <li><strong>Descrição:</strong> O time colabora para definir "O que" será feito (seleção de itens) e "Como" será feito (plano técnico). Define-se a Meta da Sprint.</li>
+                    </ul>
+                </article>
+
+                <article class="activity-block">
+                    <h3>4.2. Daily Scrum (Reunião Diária)</h3>
+                    <ul class="specs-list">
+                        <li><strong>Entrada:</strong> Sprint Backlog atualizado.</li>
+                        <li><strong>Descrição:</strong> Evento de 15 minutos (time-box). O time sincroniza atividades e planeja as próximas 24h respondendo: O que fiz? O que farei? Há impedimentos?</li>
+                    </ul>
+                </article>
+
+                <article class="activity-block">
+                    <h3>4.3. Revisão da Sprint (Sprint Review)</h3>
+                    <ul class="specs-list">
+                        <li><strong>Entrada:</strong> Incremento do produto "Pronto".</li>
+                        <li><strong>Descrição:</strong> Inspeção do resultado da Sprint. O time demonstra o software funcionando aos stakeholders para obter feedback e ajustar o backlog.</li>
+                    </ul>
+                </article>
+
+                <article class="activity-block">
+                    <h3>4.4. Retrospectiva da Sprint</h3>
+                    <ul class="specs-list">
+                        <li><strong>Foco:</strong> Processo, Pessoas e Ferramentas.</li>
+                        <li><strong>Descrição:</strong> O time analisa o que funcionou bem e o que precisa melhorar, criando um plano de ação para aumentar a eficiência na próxima iteração.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section id="papeis">
+                <h2>5. Papéis e Responsabilidades</h2>
+                <p>O Time Scrum é multidisciplinar e auto-organizável, sem hierarquias internas.</p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Papel</th>
+                            <th>Responsabilidade Principal</th>
+                            <th>No PDS Corporativo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Product Owner (PO)</strong></td>
+                            <td>Maximizar o Valor</td>
+                            <td>Gerencia o Backlog, prioriza itens de negócio e valida se o incremento atende aos requisitos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scrum Master</strong></td>
+                            <td>Líder Servidor</td>
+                            <td>Remove impedimentos, facilita os eventos (Planning, Retro) e treina o time nas práticas ágeis.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Developers</strong></td>
+                            <td>Construção do Incremento</td>
+                            <td>Profissionais responsáveis por planejar, codificar, testar (TDD) e integrar o software.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="praticas">
+                <h2>6. Práticas Ágeis & Técnicas</h2>
+                <div class="grid-cards">
+                    <div class="card">
+                        <h4>Casos de Uso / User Stories</h4>
+                        <p>Modelagem de requisitos focada no entendimento das funcionalidades e valor para o usuário.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Versionamento (Git)</h4>
+                        <p>Controle de alterações e histórico de desenvolvimento, essencial para o trabalho colaborativo.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Testes & CI</h4>
+                        <p>Validação funcional (manual e exploratória) combinada com integração contínua para qualidade.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Feedback Contínuo</h4>
+                        <p>Ciclos curtos de validação com o orientador/cliente para garantir alinhamento de expectativas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <p> Processo de Software - 2026. <br>
+                    &reg; Todos os direitos reservados a André Luiz Arnaud dos Santos.
+                </p>  <p>Processo de Software - 2026. <br> </p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
